@@ -1,0 +1,75 @@
+# Cypress Component Test Execution - Default Configuration
+#
+# This file defines defaults that mirror Cypress's internal configuration
+# for component testing mode.
+
+component:
+  # Glob pattern for locating component test spec files
+  spec_pattern: "**/*.cy.{js,jsx,ts,tsx}"
+
+  # HTML template used as the host page for mounted components
+  index_html_file: "cypress/support/component-index.html"
+
+  # Internal route where the dev server serves compiled assets
+  dev_server_public_path_route: "/__cypress/src"
+
+viewport:
+  # Component tests use a smaller viewport than E2E (500x500 vs 1000x660)
+  width: 500
+  height: 500
+
+thresholds:
+  # Tests exceeding this duration (ms) are flagged as slow.
+  # Component tests default to 250ms; E2E defaults to 10000ms.
+  slow_test_ms: 250
+
+dev_server:
+  # Supported bundlers: vite, webpack
+  bundler: "vite"
+
+  # Framework hint (auto-detected if omitted): react, vue3, angular, svelte, nextjs
+  framework: null
+
+supported_frameworks:
+  - name: "React"
+    type: "react"
+    category: "library"
+    mount_module: "cypress/react"
+    bundlers: ["webpack", "vite"]
+    support_status: "full"
+
+  - name: "Vue 3"
+    type: "vue3"
+    category: "library"
+    mount_module: "cypress/vue"
+    bundlers: ["webpack", "vite"]
+    support_status: "full"
+
+  - name: "Angular"
+    type: "angular"
+    category: "template"
+    mount_module: "@cypress/angular"
+    bundlers: ["webpack"]
+    support_status: "full"
+
+  - name: "Svelte"
+    type: "svelte"
+    category: "library"
+    mount_module: "cypress/svelte"
+    bundlers: ["webpack", "vite"]
+    support_status: "alpha"
+
+  - name: "Next.js"
+    type: "nextjs"
+    category: "template"
+    mount_module: "cypress/react"
+    bundlers: ["webpack"]
+    support_status: "full"
+
+reporting:
+  # Reporter format: spec, json, junit
+  format: "spec"
+  # Capture screenshots on test failure
+  screenshot_on_failure: true
+  # Record results to Cypress Cloud (requires record key)
+  record_to_cloud: false
